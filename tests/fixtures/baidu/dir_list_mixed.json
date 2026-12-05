@@ -1,0 +1,61 @@
+{
+  "errno": 0,
+  "has_more": 0,
+  "list": [
+    {
+      "fs_id": 3001,
+      "path": "/来自：iPhone/2024年旅行/子目录",
+      "server_filename": "子目录",
+      "size": 0,
+      "md5": "",
+      "category": 6,
+      "isdir": 1,
+      "local_mtime": 1714562000,
+      "server_mtime": 1714562000
+    },
+    {
+      "fs_id": 3002,
+      "path": "/来自：iPhone/2024年旅行/IMG_20240502_091500.HEIC",
+      "server_filename": "IMG_20240502_091500.HEIC",
+      "size": 2100450,
+      "md5": "b1b2b3b4b5b6b7b8b9b0c1c2c3c4c5c6",
+      "category": 6,
+      "isdir": 0,
+      "local_mtime": 1714641300,
+      "server_mtime": 1714641500
+    },
+    {
+      "fs_id": 3003,
+      "path": "/来自：iPhone/2024年旅行/IMG_20240502_091500.MOV",
+      "server_filename": "IMG_20240502_091500.MOV",
+      "size": 3100200,
+      "md5": "d1d2d3d4d5d6d7d8d9d0e1e2e3e4e5e6",
+      "category": 6,
+      "isdir": 0,
+      "local_mtime": 1714641300,
+      "server_mtime": 1714641505
+    },
+    {
+      "fs_id": 3004,
+      "path": "/来自：iPhone/2024年旅行/RAW_20240502.DNG",
+      "server_filename": "RAW_20240502.DNG",
+      "size": 25400100,
+      "md5": "nonstandard-slice-hash",
+      "category": 6,
+      "isdir": 0,
+      "local_mtime": 1714641400,
+      "server_mtime": 1714641600
+    },
+    {
+      "fs_id": 3005,
+      "path": "/旧手机备份/2019手机照片备份.zip",
+      "server_filename": "2019手机照片备份.zip",
+      "size": 524288000,
+      "md5": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+      "category": 6,
+      "isdir": 0,
+      "local_mtime": 1577836800,
+      "server_mtime": 1577836900
+    }
+  ]
+}

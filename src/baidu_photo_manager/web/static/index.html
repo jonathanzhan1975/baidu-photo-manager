@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>百度网盘照片与短视频集中管理台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>百度网盘照片与短视频集中管理台</h1>
+      <span class="badge">只读盘点 + 无损复制归集（绝不删改原文件）</span>
+    </div>
+    <nav class="tabs" id="nav-tabs">
+      <button class="tab active" data-tab="overview">总览与扫描</button>
+      <button class="tab" data-tab="directories">目录热力透视</button>
+      <button class="tab" data-tab="media">照片与短视频库</button>
+      <button class="tab" data-tab="dedup">零下载 MD5 去重</button>
+      <button class="tab" data-tab="export">台账导出</button>
+      <button class="tab" data-tab="archive">云端归集下载</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: 总览与扫描 -->
+    <section class="panel active" id="tab-overview">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. 账号凭据配置（仅本地保存）</h2>
+          <p class="muted">
+            浏览器登录 <code>pan.baidu.com</code> → 按 <code>F12</code> → Application → Cookies → 复制 <code>BDUSS</code> 与 <code>STOKEN</code>。
+          </p>
+          <div id="cred-status" class="status-box">正在加载凭据状态...</div>
+          <form id="cred-form" class="stack">
+            <label>BDUSS
+              <input type="password" id="input-bduss" placeholder="粘贴 BDUSS 值" autocomplete="off" required />
+            </label>
+            <label>STOKEN
+              <input type="password" id="input-stoken" placeholder="粘贴 STOKEN 值" autocomplete="off" required />
+            </label>
+            <div class="row">
+              <button type="submit" class="btn primary">保存本地凭据</button>
+              <button type="button" id="btn-test-conn" class="btn">测试连通性与容量</button>
+            </div>
+          </form>
+          <div id="conn-result" class="notice"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. 全盘双通道扫描引擎</h2>
+          <p class="muted">
+            先走分类接口快扫全盘索引，再可选目录树补漏召回 HEIC / RAW / Live Photo MOV 与照片压缩包。
+          </p>
+          <div class="stack">
+            <label>扫描模式
+              <select id="scan-mode">
+                <option value="dual" selected>双通道全量（分类快扫 + 目录树补漏，推荐）</option>
+                <option value="category_fast">仅分类快扫（极速，数分钟拉取全盘图片与视频）</option>
+                <option value="tree_deep">仅目录树递归扫描</option>
+              </select>
+            </label>
+            <label>起始目录
+              <input type="text" id="scan-root" value="/" />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="scan-include-videos" checked />
+              包含手机短视频与 Live Photo 伴随视频（MP4 / MOV）
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="scan-defer-my-resources" checked />
+              默认暂不扫描 <code>/我的资源</code>（优先处理其他目录，完成后再单独补扫）
+            </label>
+            <div class="row">
+              <button type="button" id="btn-scan-start" class="btn primary">开始扫描</button>
+              <button type="button" id="btn-scan-pause" class="btn">暂停</button>
+              <button type="button" id="btn-scan-resume" class="btn">继续断点</button>
+              <button type="button" id="btn-scan-retry" class="btn">重试失败目录</button>
+              <button type="button" id="btn-scan-my-resources" class="btn">二期补扫 /我的资源</button>
+            </div>
+          </div>
+          <div id="scan-status-box" class="status-box">暂无扫描任务</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. 索引大盘统计</h2>
+        <div class="stats-grid" id="overview-stats"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 目录热力透视 -->
+    <section class="panel" id="tab-directories">
+      <div class="card">
+        <div class="toolbar">
+          <h2>目录热力透视（按媒体数量与占用空间倒序）</h2>
+          <div class="row">
+            <select id="dir-depth">
+              <option value="2" selected>二级聚合目录（方便整套网课一键排除）</option>
+              <option value="1">一级顶层目录（如 /我的资源、/来自：我的手机）</option>
+              <option value="3">三级聚合目录</option>
+              <option value="0">精确叶子目录</option>
+            </select>
+            <label class="checkbox">
+              <input type="checkbox" id="dir-hide-excluded" checked />
+              隐藏已排除目录
+            </label>
+            <input type="text" id="dir-search" placeholder="筛选目录关键词（如 iPhone / 微信 / 缓存）" />
+            <button type="button" id="btn-dir-refresh" class="btn primary">查询目录</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>目录路径</th>
+                <th>总数</th>
+                <th>照片</th>
+                <th>视频</th>
+                <th>压缩包</th>
+                <th>小图(&lt;50KB)</th>
+                <th>总大小</th>
+                <th>当前策略</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="dir-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 照片与短视频库 -->
+    <section class="panel" id="tab-media">
+      <div class="card">
+        <div class="toolbar">
+          <h2>照片与短视频筛选管理</h2>
+          <div class="row">
+            <button type="button" id="btn-view-grid" class="btn">网格预览</button>
+            <button type="button" id="btn-view-list" class="btn">列表视图</button>
+          </div>
+        </div>
+        <div class="filters">
+          <select id="f-kind">
+            <option value="">全部媒体类型</option>
+            <option value="photo">仅照片</option>
+            <option value="video">仅视频</option>
+            <option value="archive_suspect">疑似照片压缩包</option>
+          </select>
+          <select id="f-tag">
+            <option value="">全部来源标签</option>
+            <option value="camera_photo">相机实拍照片</option>
+            <option value="camera_video">相机实拍视频</option>
+            <option value="live_photo_video">Live Photo 伴随视频</option>
+            <option value="screenshot">手机截图</option>
+            <option value="wechat_media">微信图片/视频</option>
+            <option value="small_junk">小图/缓存(&lt;50KB)</option>
+          </select>
+          <select id="f-decision">
+            <option value="">全部审核状态</option>
+            <option value="pending">待定 (pending)</option>
+            <option value="keep">保留 (keep)</option>
+            <option value="ignore">忽略 (ignore)</option>
+            <option value="duplicate_skip">去重跳过 (duplicate_skip)</option>
+          </select>
+          <input type="number" id="f-min-size" placeholder="最小体积 KB (如 50)" min="0" />
+          <input type="text" id="f-ym" placeholder="年月 (如 2024-05)" />
+          <input type="text" id="f-dir" placeholder="目录前缀 (如 /来自：iPhone)" />
+          <input type="text" id="f-search" placeholder="文件名关键词" />
+          <label class="checkbox">
+            <input type="checkbox" id="f-only-effective" checked />
+            仅看最终有效保留项
+          </label>
+          <button type="button" id="btn-media-search" class="btn primary">筛选</button>
+        </div>
+
+        <div class="row batch-bar">
+          <button type="button" id="btn-select-all" class="btn">全选本页</button>
+          <button type="button" id="btn-batch-keep" class="btn primary">批量标为保留</button>
+          <button type="button" id="btn-batch-ignore" class="btn">批量标为忽略</button>
+          <span id="media-total-label" class="muted"></span>
+        </div>
+
+        <div id="media-container" class="media-grid"></div>
+        <div class="pagination">
+          <button type="button" id="btn-media-prev" class="btn">上一页</button>
+          <span id="media-page-label">第 1 页</span>
+          <button type="button" id="btn-media-next" class="btn">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 零下载 MD5 去重 -->
+    <section class="panel" id="tab-dedup">
+      <div class="card">
+        <div class="toolbar">
+          <h2>零下载精确 MD5 + Size 去重</h2>
+          <div class="row">
+            <button type="button" id="btn-dedup-analyze" class="btn">刷新去重统计</button>
+            <button type="button" id="btn-dedup-auto" class="btn primary">一键自动优选主本并跳过副本</button>
+          </div>
+        </div>
+        <div id="dedup-notice" class="notice"></div>
+        <div id="dedup-summary" class="status-box">点击刷新查看跨目录重复组</div>
+        <div id="dedup-groups" class="stack"></div>
+        <div class="pagination">
+          <button type="button" id="btn-dedup-prev" class="btn">上一页</button>
+          <span id="dedup-page-label">第 1 页</span>
+          <button type="button" id="btn-dedup-next" class="btn">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 台账导出 -->
+    <section class="panel" id="tab-export">
+      <div class="card">
+        <h2>集中管理台账导出（UTF-8）</h2>
+        <p class="muted">
+          导出包含完整云端路径、大小、MD5、拍摄年月与去重结果的清单。CSV 默认附带 UTF-8 BOM，Windows Excel 打开中文路径零乱码。导出文件绝不包含任何账号凭据。
+        </p>
+        <div id="export-summary" class="status-box">加载中...</div>
+        <div class="row">
+          <a class="btn primary" href="/api/export?format=csv&scope=keep" download>下载最终保留清单 (CSV)</a>
+          <a class="btn" href="/api/export?format=json&scope=keep" download>下载最终保留清单 (JSON)</a>
+          <a class="btn" href="/api/export?format=csv&scope=all" download>下载全量扫描台账 (CSV)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: 云端归集下载（方案 A） -->
+    <section class="panel" id="tab-archive">
+      <div class="card">
+        <h2>方案 A：云端无损复制归集 → 官方客户端 SVIP 满速下载</h2>
+        <p class="muted">
+          仅执行百度云端服务器端 <code>copy</code>（绝不删除或移动原目录文件）。归集完成后，打开百度网盘 PC 官方客户端勾选目标目录即可满速下载。
+        </p>
+        <div class="filters">
+          <label>目标云端归档目录
+            <input type="text" id="arch-target-root" value="/集中照片归档" />
+          </label>
+          <label>归档目录结构
+            <select id="arch-layout">
+              <option value="by_year_month" selected>按年/月（YYYY/YYYY-MM，推荐）</option>
+              <option value="by_year">按年（YYYY）</option>
+              <option value="preserve_tree">保留原网盘目录结构</option>
+            </select>
+          </label>
+          <label>试跑条数限制（0 = 全量）
+            <input type="number" id="arch-limit" value="10" min="0" />
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-arch-preview" class="btn">1. 演练预览（只读）</button>
+          <button type="button" id="btn-arch-trial" class="btn">2. 试跑前 10 个文件</button>
+          <button type="button" id="btn-arch-start" class="btn primary">3. 启动云端复制归集</button>
+          <button type="button" id="btn-arch-pause" class="btn">暂停</button>
+          <button type="button" id="btn-arch-resume" class="btn">继续断点</button>
+          <button type="button" id="btn-arch-retry" class="btn">重试失败项</button>
+        </div>
+        <div id="arch-notice" class="notice"></div>
+        <div id="arch-status-box" class="status-box">暂无云端归集任务</div>
+        <div id="arch-preview-box" class="status-box">点击「演练预览」可先核对目标目录分布、重名防冲突改名数与映射样例（不会写网盘）。</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>原云端路径</th><th>归集目标路径</th><th>大小</th></tr>
+            </thead>
+            <tbody id="arch-preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

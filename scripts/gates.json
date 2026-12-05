@@ -1,0 +1,137 @@
+{
+  "about": "Acceptance gates in run order and tracked-file ownership map.",
+  "shared": [
+    "pyproject.toml",
+    "scripts/source_hashes.py",
+    "scripts/gate_check.py",
+    "scripts/run_gates.py",
+    "src/baidu_photo_manager/__init__.py",
+    "src/baidu_photo_manager/domain/*"
+  ],
+  "gates": [
+    {
+      "name": "architecture",
+      "run": ["python", "scripts/test_module_boundaries.py"],
+      "result": "architecture-results.json",
+      "key": "architecture",
+      "requires": [
+        "dependencyDirection",
+        "domainZeroIO",
+        "negativeSelfTestPassed"
+      ],
+      "inputs": [
+        "scripts/test_module_boundaries.py",
+        "src/baidu_photo_manager/*"
+      ]
+    },
+    {
+      "name": "safety-audit",
+      "run": ["python", "scripts/test_safety_inventory.py"],
+      "result": "safety-audit-results.json",
+      "key": "safetyAudit",
+      "requires": [
+        "readOnlyEndpointsVerified",
+        "noWriteApiCalls",
+        "credentialRedactionVerified"
+      ],
+      "inputs": [
+        "scripts/test_safety_inventory.py",
+        "tests/safety-inventory.json",
+        "src/baidu_photo_manager/*"
+      ]
+    },
+    {
+      "name": "unit",
+      "run": ["python", "scripts/test_unit.py"],
+      "result": "unit-results.json",
+      "key": "unit",
+      "requires": [
+        "zeroUnexpectedSkips",
+        "fixturesVerified",
+        "dedupRulesVerified",
+        "mediaClassifierVerified"
+      ],
+      "inputs": [
+        "scripts/test_unit.py",
+        "tests/__init__.py",
+        "tests/fakes.py",
+        "tests/fixtures/*",
+        "tests/unit/*"
+      ]
+    },
+    {
+      "name": "scanner-fault",
+      "run": ["python", "scripts/test_scanner_fault.py"],
+      "result": "scanner-fault-results.json",
+      "key": "scannerFault",
+      "requires": [
+        "dualChannelRecallComplete",
+        "rateLimitPauseResume",
+        "authExpiredPauseResume",
+        "failedDirRetry",
+        "scale150kBudgetPassed"
+      ],
+      "inputs": [
+        "scripts/test_scanner_fault.py",
+        "tests/fakes.py",
+        "tests/fixtures/*",
+        "src/baidu_photo_manager/adapters/*",
+        "src/baidu_photo_manager/application/*"
+      ]
+    },
+    {
+      "name": "api-ui-e2e",
+      "run": ["python", "scripts/test_api_ui_e2e.py"],
+      "result": "api-ui-e2e-results.json",
+      "key": "apiUiE2e",
+      "requires": [
+        "scanAndStatsFlow",
+        "dirRulesAndDedupFlow",
+        "thumbnailProxySafe",
+        "exportUtf8Verified",
+        "restartPersistenceVerified",
+        "frontendContractVerified"
+      ],
+      "inputs": [
+        "scripts/test_api_ui_e2e.py",
+        "tests/fakes.py",
+        "tests/fixtures/*",
+        "src/baidu_photo_manager/__main__.py",
+        "src/baidu_photo_manager/adapters/*",
+        "src/baidu_photo_manager/application/*",
+        "src/baidu_photo_manager/web/*"
+      ]
+    },
+    {
+      "name": "gate-self-test",
+      "run": ["python", "scripts/test_run_gates.py"],
+      "result": "gate-self-test-results.json",
+      "key": "gateSelfTest",
+      "requires": [
+        "mapCoverageComplete",
+        "incrementalSelectionCorrect",
+        "midRunMutationRejected",
+        "tmpLeakDetected"
+      ],
+      "inputs": [
+        "scripts/test_run_gates.py",
+        "scripts/gates.json",
+        "scripts/gate_check.py",
+        "scripts/run_gates.py",
+        "scripts/source_hashes.py",
+        "scripts/aggregate_evidence.py"
+      ]
+    }
+  ],
+  "untested": {
+    ".gitignore": "git ignore rules",
+    "CHANGELOG.md": "release changelog",
+    "README.md": "documentation",
+    "docs/ARCHITECTURE.md": "architecture specification",
+    "docs/REQUIREMENTS.md": "user requirements baseline",
+    "docs/TEST_PLAN.md": "test plan and gate specification",
+    "start.ps1": "manual local PowerShell launch script",
+    "scripts/aggregate_evidence.py": "full-run evidence aggregator (exercised by gate-self-test)",
+    "scripts/test_live_smoke.py": "user-owned live Baidu Netdisk read-only smoke test (invoked via --live-smoke)"
+  }
+}

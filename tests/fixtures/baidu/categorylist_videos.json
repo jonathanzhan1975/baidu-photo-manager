@@ -1,0 +1,28 @@
+{
+  "errno": 0,
+  "has_more": 0,
+  "info": [
+    {
+      "fs_id": 2001,
+      "path": "/来自：iPhone/2024年旅行/VID_20240501_104500.MP4",
+      "server_filename": "VID_20240501_104500.MP4",
+      "size": 45678901,
+      "md5": "abcdef0123456789abcdef0123456789",
+      "category": 1,
+      "isdir": 0,
+      "local_mtime": 1714560300,
+      "server_mtime": 1714560500
+    },
+    {
+      "fs_id": 2002,
+      "path": "/微信备份/wx_camera_1714561000.mp4",
+      "server_filename": "wx_camera_1714561000.mp4",
+      "size": 8123456,
+      "md5": "0",
+      "category": 1,
+      "isdir": 0,
+      "local_mtime": 1714561000,
+      "server_mtime": 1714561100
+    }
+  ]
+}

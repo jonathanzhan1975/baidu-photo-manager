@@ -1,0 +1,71 @@
+{
+  "about": "Declarative safety inventory for Baidu Netdisk API calls: read-only + Phase 3 non-destructive directory creation and cloud copy only.",
+  "allowed_baidu_endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/quota",
+      "purpose": "Read account storage quota overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/categorylist",
+      "purpose": "Fast paginated query by category (3=image, 1=video)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/list",
+      "purpose": "Read-only directory listing for tree traversal"
+    },
+    {
+      "method": "GET",
+      "path": "/api/filemetas",
+      "required_query": {
+        "dlink": 0
+      },
+      "purpose": "Read file metadata and temporary thumbnail URLs (no download link)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/gettemplatevariable",
+      "purpose": "Read bdstoken CSRF token from active web session"
+    },
+    {
+      "method": "POST",
+      "path": "/api/create",
+      "required_body": {
+        "isdir": "1"
+      },
+      "purpose": "Phase 3 create archive destination directories only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/filemanager",
+      "required_query": {
+        "opera": "copy"
+      },
+      "purpose": "Phase 3 non-destructive cloud copy only"
+    },
+    {
+      "method": "POST",
+      "path": "/share/taskquery",
+      "purpose": "Read-only async cloud copy task status polling"
+    }
+  ],
+  "allowed_thumbnail_host_suffixes": [
+    ".baidu.com",
+    ".bdimg.com",
+    ".baidupcs.com"
+  ],
+  "forbidden_write_tokens": [
+    "opera=delete",
+    "\"opera\": \"delete\"",
+    "'opera': 'delete'",
+    "opera=move",
+    "\"opera\": \"move\"",
+    "'opera': 'move'",
+    "opera=rename",
+    "\"opera\": \"rename\"",
+    "'opera': 'rename'",
+    "xpan/file?method=filemanager"
+  ]
+}

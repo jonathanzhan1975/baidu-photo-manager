@@ -1,0 +1,14 @@
+{
+  "errno": 0,
+  "info": [
+    {
+      "fs_id": 1001,
+      "md5": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "size": 3456789,
+      "thumbs": {
+        "url1": "https://thumbnail0.baidupcs.com/thumbnail/fresh_1001_1",
+        "url3": "https://thumbnail0.baidupcs.com/thumbnail/fresh_1001_3"
+      }
+    }
+  ]
+}

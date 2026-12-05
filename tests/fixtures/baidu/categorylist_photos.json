@@ -1,0 +1,58 @@
+{
+  "errno": 0,
+  "has_more": 0,
+  "info": [
+    {
+      "fs_id": 1001,
+      "path": "/来自：iPhone/2024年旅行/IMG_20240501_103012.JPG",
+      "server_filename": "IMG_20240501_103012.JPG",
+      "size": 3456789,
+      "md5": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "category": 3,
+      "isdir": 0,
+      "local_mtime": 1714559412,
+      "server_mtime": 1714560000,
+      "thumbs": {
+        "url1": "https://thumbnail0.baidupcs.com/thumbnail/thumb1001_1",
+        "url2": "https://thumbnail0.baidupcs.com/thumbnail/thumb1001_2",
+        "url3": "https://thumbnail0.baidupcs.com/thumbnail/thumb1001_3"
+      }
+    },
+    {
+      "fs_id": 1002,
+      "path": "/微信备份/mmexport1714560100123.jpg",
+      "server_filename": "mmexport1714560100123.jpg",
+      "size": 245678,
+      "md5": "11112222333344445555666677778888",
+      "category": 3,
+      "isdir": 0,
+      "local_mtime": 1714560100,
+      "server_mtime": 1714560200,
+      "thumbs": {
+        "url3": "https://thumbnail0.baidupcs.com/thumbnail/thumb1002_3"
+      }
+    },
+    {
+      "fs_id": 1003,
+      "path": "/软件资料/图标/icon_small (1).png",
+      "server_filename": "icon_small (1).png",
+      "size": 12040,
+      "md5": "99990000aaaabbbbccccddddeeeeffff",
+      "category": 3,
+      "isdir": 0,
+      "local_mtime": 1700000000,
+      "server_mtime": 1700000100
+    },
+    {
+      "fs_id": 1004,
+      "path": "/旧手机备份/Screenshot_2023-08-15-12-00-00.png",
+      "server_filename": "Screenshot_2023-08-15-12-00-00.png",
+      "size": 980123,
+      "md5": "f0e1d2c3b4a5968778695a4b3c2d1e0f",
+      "category": 3,
+      "isdir": 0,
+      "local_mtime": 1692072000,
+      "server_mtime": 1692073000
+    }
+  ]
+}
